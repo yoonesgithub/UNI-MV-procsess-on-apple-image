@@ -18,15 +18,15 @@ if img_bgr is None:
 img_hsv = cv.cvtColor(img_bgr, cv.COLOR_BGR2HSV_FULL)
 
 h, w = img_bgr.shape[:2]
-display_size = (320, int(h * 320 / w))
+display_size = (w // 2, h // 2)
 
 panels = []
 for b in [8, 4, 2, 1]:
     q_hsv = quantize_image(img_hsv, b)
     q_bgr = cv.cvtColor(q_hsv, cv.COLOR_HSV2BGR_FULL)
-    small = cv.resize(q_bgr, display_size)
+    quantizedFrame = cv.resize(q_bgr, display_size)
     cv.putText(
-        small,
+        quantizedFrame,
         f"{b}-bit ({2**b} lvls)",
         (10, 30),
         cv.FONT_HERSHEY_SIMPLEX,
@@ -34,7 +34,7 @@ for b in [8, 4, 2, 1]:
         (0, 255, 0),
         2,
     )
-    panels.append(small)
+    panels.append(quantizedFrame)
 
 cv.imshow("Quantization Comparison - HSV", cv.hconcat(panels))
 cv.waitKey(0)

@@ -32,10 +32,10 @@ if img_bgr is None:
 
 # Convert color spaces
 img_rgb = cv.cvtColor(img_bgr, cv.COLOR_BGR2RGB)
-img_hsv = cv.cvtColor(img_bgr, cv.COLOR_BGR2HSV)
-img_ycrcb = cv.cvtColor(img_bgr, cv.COLOR_BGR2YCrCb)
+# img_hsv = cv.cvtColor(img_bgr, cv.COLOR_BGR2HSV)
+# img_ycrcb = cv.cvtColor(img_bgr, cv.COLOR_BGR2YCrCb)
 
 # Run separately
 show_resolution_comparison(img_rgb, "RGB Resolution")
-show_resolution_comparison(img_hsv, "HSV Resolution")
-show_resolution_comparison(img_ycrcb, "YCrCb Resolution")
+# show_resolution_comparison(img_hsv, "HSV Resolution")
+# show_resolution_comparison(img_ycrcb, "YCrCb Resolution")

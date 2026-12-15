@@ -14,7 +14,7 @@ mask = cv2.inRange(rgb, np.array([120, 0, 0]), np.array([255, 90, 90]))
 result = cv2.bitwise_and(img, img, mask=mask)
 
 h, w = img.shape[:2]
-display_size = (360, int(h * 360 / w))
+display_size = (w // 2, h // 2)
 
 items = [("1. Red Channel", r), ("2. RGB Mask", mask), ("3. RGB Result", result)]
 panels = []

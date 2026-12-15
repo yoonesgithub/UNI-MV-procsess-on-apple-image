@@ -15,7 +15,7 @@ mask = mask1 | mask2
 result = cv2.bitwise_and(img, img, mask=mask)
 
 h, w = img.shape[:2]
-display_size = (400, int(h * 400 / w))
+display_size = (w // 2, h // 2)
 
 items = [("HSV Mask", mask), ("HSV Result", result)]
 panels = []

@@ -3,9 +3,6 @@ import matplotlib.pyplot as plt
 
 # 1 خواندن تصویر
 img_bgr = cv.imread("a.webp")
-img_hsv = cv.cvtColor(img_bgr, cv.COLOR_BGR2HSV)
-H, S, V = cv.split(img_hsv)
-
 
 img_ycrcb = cv.cvtColor(img_bgr, cv.COLOR_BGR2YCrCb)
 Y, Cr, Cb = cv.split(img_ycrcb)

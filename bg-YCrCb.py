@@ -16,7 +16,7 @@ _, mask = cv2.threshold(cr, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 result = cv2.bitwise_and(img, img, mask=mask)
 
 h, w = img.shape[:2]
-display_size = (360, int(h * 360 / w))
+display_size = (w // 2, h // 2)
 
 items = [("1. Cr Channel", cr), ("2. Mask", mask), ("3. Detected Apples", result)]
 panels = []
